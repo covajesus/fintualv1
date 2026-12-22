@@ -56,7 +56,9 @@ from a deterministic demo provider (`AAPL 200`, `META 350`, `MSFT 400`, `GOOGL 1
 ### Option B — with MySQL 8
 
 ```powershell
-mysql -u root -p < scripts/setup-mysql.sql   # creates both schemas and the `portfolio` user
+mysql -u root < scripts/setup-mysql.sql      # creates both schemas and the `portfolio` user
+# (drop `-p` handling as your local server requires; on a passwordless local root, `mysql -u root`
+#  is enough. If the `mysql` client is not on your PATH, run the same statements with any client.)
 Copy-Item backend/.env.example backend/.env  # adjust DATABASE_URL if needed
 ./scripts/tasks.ps1 up                       # runs `alembic upgrade head`, then API + UI
 ```
@@ -284,9 +286,9 @@ curl -X POST localhost:8000/portfolios/$ID/rebalances/calculate \
 
 Latest local run (Windows, Python 3.13, Node 25):
 
-- Backend: **207 passed, 24 skipped**. The 24 skipped are the MySQL integration/E2E tests: they skip
-  with an explicit message when the test database is unreachable, and they run in CI against a
-  MySQL 8 service. Overall coverage 96%; **domain coverage 98.83%** (gate: 95%).
+- Backend: **231 passed, 0 skipped** against a local MySQL 8.4 (the 24 MySQL integration/E2E tests
+  included; they skip with an explicit message only when the test database is unreachable).
+  Domain coverage **98.59%** (gate: 95%).
 - `ruff` and `mypy --strict` clean (53 source files).
 - Frontend: 52 Vitest tests passed; ESLint, Prettier and `vue-tsc` clean; production build OK.
 - Playwright: 4 passed (Chromium).
