@@ -10,6 +10,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
+    persistence_backend: Literal["mysql", "memory"] = "mysql"
     database_url: str = (
         "mysql+pymysql://portfolio:portfolio@127.0.0.1:3306/portfolio_rebalancer?charset=utf8mb4"
     )

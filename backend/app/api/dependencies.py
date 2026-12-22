@@ -22,6 +22,10 @@ from app.application.use_cases.upsert_holding import UpsertHolding
 from app.domain.policies import KeepAsCashPolicy, ProportionalRedistributionPolicy
 from app.domain.rebalance_config import RebalanceConfig
 from app.infrastructure.clock import SystemClock
+from app.infrastructure.persistence.in_memory_unit_of_work import (
+    InMemoryPortfolioStore,
+    InMemoryUnitOfWork,
+)
 from app.infrastructure.persistence.sqlalchemy_unit_of_work import (
     SqlAlchemyUnitOfWork,
     build_engine,
@@ -37,7 +41,14 @@ def _session_factory(database_url: str) -> sessionmaker[Session]:
     return build_session_factory(build_engine(database_url))
 
 
+@lru_cache
+def _memory_store() -> InMemoryPortfolioStore:
+    return InMemoryPortfolioStore()
+
+
 def get_uow(settings: Annotated[Settings, Depends(get_settings)]) -> UnitOfWork:
+    if settings.persistence_backend == "memory":
+        return InMemoryUnitOfWork(_memory_store())
     return SqlAlchemyUnitOfWork(_session_factory(settings.database_url))
 
 
