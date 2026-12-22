@@ -37,6 +37,9 @@ class Allocation:
             raise InvalidAllocationError(f"Allocation percentages must sum to 100, got {total}")
         object.__setattr__(self, "targets", MappingProxyType(dict(targets)))
 
+    def __deepcopy__(self, memo: dict[int, object]) -> Allocation:
+        return self
+
     @classmethod
     def from_pairs(
         cls, pairs: Iterable[tuple[Symbol | str, Percentage | DecimalInput]]
