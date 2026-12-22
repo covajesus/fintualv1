@@ -219,6 +219,6 @@ describe('PortfolioSummary and AllocationDriftTable', () => {
         ],
       },
     })
-    expect(wrapper.text()).toContain('20.00 pp')
+    expect(wrapper.text()).toContain('+20 pp')
   })
 })

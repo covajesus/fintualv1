@@ -44,15 +44,16 @@ async function onSaveAllocation(entries: Parameters<typeof saveAllocation>[0]) {
             v-if="portfolio.allocation && !editingAllocation"
             :allocation="portfolio.allocation"
             :positions="positions"
-          />
-          <button
-            v-if="hasAllocation && !editingAllocation"
-            class="secondary"
-            data-testid="edit-allocation"
-            @click="editingAllocation = true"
           >
-            Cambiar asignación
-          </button>
+            <button
+              v-if="hasAllocation"
+              class="secondary"
+              data-testid="edit-allocation"
+              @click="editingAllocation = true"
+            >
+              Cambiar asignación
+            </button>
+          </AllocationDriftTable>
           <AllocationForm
             v-if="editingAllocation"
             :initial="portfolio.allocation"

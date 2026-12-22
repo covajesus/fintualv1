@@ -61,6 +61,10 @@ body {
   margin-bottom: 1rem;
 }
 
+.card-actions {
+  margin-top: 0.75rem;
+}
+
 h2,
 h3 {
   margin-top: 0;

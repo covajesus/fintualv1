@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { formatPercent } from '@/composables/formatMoney'
+import { formatPercent, formatPoints } from '@/composables/formatMoney'
 import type { AllocationEntry } from '@/types/portfolio'
 import type { PositionValuation } from '@/types/rebalance'
 
@@ -40,9 +40,12 @@ const rows = computed(() => {
           <td>{{ row.symbol }}</td>
           <td>{{ formatPercent(row.target) }}</td>
           <td>{{ row.current === null ? '—' : formatPercent(row.current) }}</td>
-          <td>{{ row.drift === null ? '—' : `${row.drift} pp` }}</td>
+          <td>{{ row.drift === null ? '—' : formatPoints(row.drift) }}</td>
         </tr>
       </tbody>
     </table>
+    <div v-if="$slots.default" class="card-actions">
+      <slot />
+    </div>
   </section>
 </template>

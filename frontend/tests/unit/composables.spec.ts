@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { fromScaled, isPositiveDecimal, isWholeNumber, toScaled } from '@/composables/decimal'
 import { messageForError } from '@/composables/errorMessages'
-import { formatMoney, formatPercent } from '@/composables/formatMoney'
+import { formatMoney, formatPercent, formatPoints } from '@/composables/formatMoney'
 import { normalizeSymbol, useAllocationForm } from '@/composables/useAllocationForm'
 
 describe('decimal helpers', () => {
@@ -53,6 +53,9 @@ describe('formatting', () => {
 
   it('formats percentages', () => {
     expect(formatPercent('40.0000')).toBe('40%')
+    expect(formatPoints('-60.00')).toBe('-60 pp')
+    expect(formatPoints('1.50')).toBe('+1,5 pp')
+    expect(formatPoints('0.00')).toBe('0 pp')
   })
 
   it('maps error codes to Spanish messages', () => {
