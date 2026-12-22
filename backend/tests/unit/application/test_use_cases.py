@@ -184,7 +184,7 @@ class TestCalculateRebalance:
         pid = self.setup_pid(uow)
         provider = StaticPriceProvider({"META": "-5", "AAPL": "200"})
         with (
-            caplog.at_level(logging.ERROR),
+            caplog.at_level(logging.ERROR, logger="app.application.use_cases.calculate_rebalance"),
             pytest.raises(InvalidPriceError),
         ):
             calculator(uow, provider).execute(CalculateRebalanceCommand(pid))
