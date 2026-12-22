@@ -51,7 +51,10 @@ testpaths = ["tests"]
 markers = [
     "integration: requires a reachable MySQL test database",
 ]
-filterwarnings = ["error::DeprecationWarning:app.*"]
+filterwarnings = [
+    "error::DeprecationWarning:app.*",
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
 
 [tool.coverage.run]
 source = ["app"]

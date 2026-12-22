@@ -7,7 +7,8 @@ from app.application.ports.portfolio_repository import PortfolioRepository
 class UnitOfWork(Protocol):
     """Transaction boundary. Leaving the context without ``commit()`` rolls back."""
 
-    portfolios: PortfolioRepository
+    @property
+    def portfolios(self) -> PortfolioRepository: ...
 
     def __enter__(self) -> Self: ...
 
