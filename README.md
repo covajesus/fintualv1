@@ -12,6 +12,8 @@ framework-free `Portfolio.rebalance()` that returns a deterministic `RebalancePl
 orders, warnings, skipped symbols and leftover cash). Around it there is a small full-stack product
 (FastAPI + MySQL + Vue 3) so the logic can be exercised end to end, and an extensive test suite.
 
+> **Guía de instalación y uso en español:** [GUIA_INSTALACION.md](GUIA_INSTALACION.md)
+
 ![Rebalance plan for a new 40/60 portfolio with $1,000](docs/images/rebalance-plan.png)
 
 ---
@@ -56,9 +58,9 @@ from a deterministic demo provider (`AAPL 200`, `META 350`, `MSFT 400`, `GOOGL 1
 ### Option B — with MySQL 8
 
 ```powershell
-mysql -u root < scripts/setup-mysql.sql      # creates both schemas and the `portfolio` user
-# (drop `-p` handling as your local server requires; on a passwordless local root, `mysql -u root`
-#  is enough. If the `mysql` client is not on your PATH, run the same statements with any client.)
+Get-Content scripts/setup-mysql.sql | mysql -u root   # add -p if root has a password
+# Creates both schemas and the `portfolio` user. If the `mysql` client is not on your PATH, run the
+# same file from MySQL Workbench or any other client. Schema reference: docs/database/schema.sql
 Copy-Item backend/.env.example backend/.env  # adjust DATABASE_URL if needed
 ./scripts/tasks.ps1 up                       # runs `alembic upgrade head`, then API + UI
 ```
