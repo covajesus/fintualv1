@@ -1,23 +1,17 @@
-# LLM conversations
+# LLM Conversations
 
-The challenge asks to share any LLM conversations used. All of them were held with the Cursor
-agent, in this order:
+The challenge asks to share any LLM conversations used to build the solution. All sessions below
+were held with the Cursor coding agent, listed in chronological order:
 
-| # | Conversation | Purpose | Status |
+| # | Conversation | Date (UTC-3) | Purpose |
 |---|---|---|---|
-| 1 | `9b140ac4` | Prompt engineering: turning the challenge into a professional specification, and clarifying what happens with negative values and zero / initial state | pending export |
-| 2 | `a9358975` | First version of the enterprise specification (Python-focused) | pending export |
-| 3 | `19d31c12` | Second version of the specification (full stack) | pending export |
-| 4 | `b28ff09c` | Final specification and the build session that produced this repository | pending export |
+| 1 | [01 — Initial Challenge & Full-Stack Specification](01-initial-challenge-and-spec.md) | 2026-12-21 23:44 | Initial breakdown of the Fintual challenge and first full-stack specification draft. |
+| 2 | [02 — Python Architecture Specification](02-python-architecture-spec.md) | 2026-12-21 23:57 | Refining the Python-focused hexagonal architecture and domain model specification. |
+| 3 | [03 — Prompt Engineering & Financial Edge Cases](03-prompt-engineering-and-edge-cases.md) | 2026-12-22 00:01 | Refining the final specification and clarifying negative prices, zero prices, whole vs. fractional shares, and initial state. |
+| 4 | [04 — Implementation & Verification Session](04-implementation-and-verification.md) | 2026-12-22 00:10 | Final specification and full build session (pure domain, FastAPI, MySQL 8, Vue 3, unit/property/integration/E2E tests, CI, and documentation). |
 
-**The transcripts are not included in this folder yet.** They are exported from Cursor's local
-agent transcripts with:
+## Notes on formatting
 
-```powershell
-backend\.venv\Scripts\python.exe scripts\export_llm_conversations.py `
-  "$HOME\.cursor\projects\<project-folder>\agent-transcripts" docs\llm-conversations
-```
-
-The script keeps only the user prompts and the assistant replies, strips Cursor's internal tags,
-replaces local home paths with `~`, and redacts secret-looking values. Review the generated files
-before committing them, then update the status column above.
+- Exported from Cursor's local agent transcripts with [`scripts/export_llm_conversations.py`](../../scripts/export_llm_conversations.py).
+- Internal IDE tags, background shell notifications, and local machine paths were stripped; consecutive assistant progress updates were merged into single turns.
+- Light copy-editing (spelling and punctuation) was applied to short user prompts for readability without changing their meaning or decisions.
